@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #09090b;
+  --color-foreground: #e4e4e7;
+  --color-accent: #a78bfa;
+  --color-accent-blue: #38bdf8;
+  --color-surface: #121214;
+  --color-surface-hover: #1f1f23;
+  --color-border: #3f3f46;
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #0d0d12;
+    color: #e4e4e7;
+    font-family: var(--font-body), monospace;
+  }
+
+  /* 
+   * BRUTALIST NOISE & GRADIENT BACKGROUND 
+   * This provides the "Acid Graphics" gritty look
+   */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    background: 
+      radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.08) 0%, rgba(9, 9, 11, 1) 100%),
+      url("https://grainy-gradients.vercel.app/noise.svg");
+    background-blend-mode: screen;
+    opacity: 0.6;
+  }
+
+  /* Scanline effect */
+  body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0),
+      rgba(255, 255, 255, 0) 50%,
+      rgba(0, 0, 0, 0.05) 50%,
+      rgba(0, 0, 0, 0.05)
+    );
+    background-size: 100% 4px;
+    opacity: 0.3;
+  }
+
+  button, input, select, textarea, a {
+    font-family: inherit;
+  }
+
+  ::selection {
+    background: #e4e4e7;
+    color: #09090b;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    background: #09090b;
+    border-left: 1px solid #3f3f46;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3f3f46;
+    border: 1px solid #09090b;
+  }
+}
+
+/* ─── BRUTALIST TYPOGRAPHY ────────────────────────────────────────────── */
+
+.heading-display {
+  font-family: var(--font-display), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 0.85;
+}
+
+.text-body {
+  font-family: var(--font-body), monospace;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.text-label {
+  font-family: var(--font-body), monospace;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ─── BRUTALIST UI ELEMENTS ──────────────────────────────────────────── */
+
+.brutalist-border {
+  border: 1px solid #3f3f46;
+}
+
+.brutalist-button {
+  border: 1px solid #e4e4e7;
+  background: #09090b;
+  color: #e4e4e7;
+  text-transform: uppercase;
+  font-family: var(--font-body), monospace;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: all 0.1s;
+}
+
+.brutalist-button:hover {
+  background: #e4e4e7;
+  color: #09090b;
+}
+
+/* Folder Tab UI (For Projects) */
+.folder-tab {
+  border: 1px solid #3f3f46;
+  border-bottom: none;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  display: inline-block;
+  padding: 0.25rem 1rem;
+  background: #0d0d12;
+  position: relative;
+  z-index: 10;
+  margin-bottom: -1px;
+}
+
+.folder-content {
+  border: 1px solid #3f3f46;
+  background: #0d0d12;
+  position: relative;
+}
+
+/* Horizontal line motif */
+.horizontal-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 19px,
+    #3f3f46 19px,
+    #3f3f46 20px
+  );
+}
+
+/* ─── GLITCH TEXT (ACID GRAPHICS) ─────────────────────────────────── */
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text:hover::before,
+.glitch-text:hover::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.glitch-text:hover::before {
+  color: #a78bfa;
+  animation: glitch-rgb-1 0.1s infinite;
+  transform: translate(-3px, 2px);
+}
+
+.glitch-text:hover::after {
+  color: #38bdf8;
+  animation: glitch-rgb-2 0.1s infinite;
+  transform: translate(3px, -2px);
+}
+
+@keyframes glitch-rgb-1 {
+  0%, 100% { clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%); }
+  50% { clip-path: polygon(0 20%, 100% 20%, 100% 60%, 0 60%); }
+}
+
+@keyframes glitch-rgb-2 {
+  0%, 100% { clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%); }
+  50% { clip-path: polygon(0 40%, 100% 40%, 100% 80%, 0 80%); }
+}
