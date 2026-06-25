@@ -9,6 +9,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const PROJECTS = [
   {
+    title: "QuantEngine",
+    category: "Quantitative Finance",
+    description: "A Python-based algorithmic trading backtester and portfolio optimization tool.",
+    techStack: ["Python", "Pandas", "Scikit-Learn"],
+  },
+  {
     title: "Kreats",
     category: "Mobile App",
     description: "A modern food reviewing application for discovering, rating, and sharing culinary experiences.",

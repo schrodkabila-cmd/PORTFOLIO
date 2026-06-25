@@ -85,12 +85,14 @@ export default function HeroSection() {
           {/* Main brutalist heading */}
           <h1
             ref={headingRef}
-            className="heading-display text-[clamp(4rem,11vw,12rem)] text-[#e4e4e7] flex flex-col items-start"
+            className="heading-display text-[clamp(4rem,9vw,10rem)] text-[#e4e4e7] flex flex-col items-start"
           >
             <span className="line glitch-text" data-text="BUILD">BUILD</span>
             <span className="line glitch-text text-[#38bdf8]" data-text="APPS">APPS</span>
             <span className="line glitch-text" data-text="DESIGN">DESIGN</span>
             <span className="line glitch-text text-[#a78bfa]" data-text="VISUALS">VISUALS</span>
+            <span className="line glitch-text" data-text="MODEL">MODEL</span>
+            <span className="line glitch-text text-[#34d399]" data-text="FINANCE">FINANCE</span>
             <span className="line glitch-text" data-text="MAKE">MAKE</span>
             <span className="line glitch-text text-[#e4e4e7]" data-text="MUSIC">MUSIC</span>
           </h1>
@@ -103,7 +105,7 @@ export default function HeroSection() {
             ref={subRef}
             className="text-body text-lg text-[#e4e4e7] brutalist-border p-6 bg-[#0d0d12]"
           >
-            I'm a second-year student at <span className="text-[#a78bfa] font-bold">BITS Goa</span> exploring the creative intersection of code, graphic design, and sound. Beyond the basics.
+            I'm a second-year student at <span className="text-[#a78bfa] font-bold">BITS Goa</span> exploring the intersection of code, design, sound, and quantitative finance. Beyond the basics.
           </p>
 
           {/* CTA */}
