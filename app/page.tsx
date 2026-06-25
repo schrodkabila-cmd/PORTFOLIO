@@ -23,6 +23,21 @@ export default function Home() {
           {/* Custom cursor */}
           <CursorTrail />
 
+          {/* Subtle Terminal Background Annotations */}
+          <div className="fixed inset-0 overflow-hidden pointer-events-none opacity-[0.08] select-none font-mono text-[10px] z-0 text-[#e4e4e7]">
+            <span className="absolute top-24 left-10">[SYS_REF: BITS_GOA_2026]</span>
+            <span className="absolute top-1/4 right-20">[COORD: 15.3533° N, 73.8778° E]</span>
+            <span className="absolute bottom-1/3 left-16">[ENGINE: QUANT_FINANCE_v1.0]</span>
+            <span className="absolute top-2/3 left-2/3">[STATUS: SCHRODKABILLA_SYS_ACTIVE]</span>
+            <span className="absolute bottom-24 right-24">[SRC: schrodkabilla/portfolio.git]</span>
+            
+            {/* Blueprint corner crosshairs */}
+            <span className="absolute top-20 left-6 text-xs text-zinc-500">+</span>
+            <span className="absolute top-20 right-6 text-xs text-zinc-500">+</span>
+            <span className="absolute bottom-20 left-6 text-xs text-zinc-500">+</span>
+            <span className="absolute bottom-20 right-6 text-xs text-zinc-500">+</span>
+          </div>
+
           {/* Scrollable content sections */}
           <div className="relative z-[5]">
             <HeroSection />
